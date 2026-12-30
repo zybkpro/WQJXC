@@ -1,0 +1,10 @@
+inventory-management
+erp
+purchase-sales-inventory
+stock-management
+electron
+vue3
+local-first
+sqlite
+desktop-app
+lan-sync

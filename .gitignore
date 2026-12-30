@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+*.log
+
+# 安装包走网盘，不进 git
+site/downloads/*.zip
+site/downloads/*.dmg
+site/downloads/*.exe
+site/downloads/*.AppImage
