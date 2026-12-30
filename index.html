@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WQJXC · 进销存管理系统 — 开单记账、订单库存、资金对账，一本台账理明白</title>
+<meta name="description" content="WQJXC V1.3.0：本地优先的进销存管理系统。五类单据、订单预占与采购在途、审核红冲、资金管理、对账单账龄与利润表、扫码盘点，桌面主机 + 局域网 H5 同库。">
+<meta name="keywords" content="进销存,进销存管理系统,库存管理,订单管理,库存预占,采购在途,扫码盘点,资金管理,利润表,本地优先,局域网,Electron,Vue3,SQLite">
+<meta name="author" content="ZYBK Pro">
+<link rel="canonical" href="https://zybkpro.github.io/WQJXC/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="WQJXC · 进销存管理系统 V1.3.0">
+<meta property="og:description" content="本地优先：采购销售订单、库存预占与在途、单据审核红冲、资金与利润表、对账单账龄，手机扫码盘点。">
+<meta property="og:url" content="https://zybkpro.github.io/WQJXC/">
+<meta property="og:image" content="https://zybkpro.github.io/WQJXC/assets/desktop-dashboard.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WQJXC · 进销存管理系统 V1.3.0">
+<meta name="twitter:description" content="本地优先 · 订单预占与在途 · 审核红冲 · 资金利润表 · 手机扫码盘点。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ 导航栏 ============ -->
+<header class="site-header" id="top">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="WQJXC 首页">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/><path d="M3 9h18"/></svg></span>
+      <span class="brand-name">WQJXC</span>
+      <span class="brand-sub">进销存管理系统</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#features">核心功能</a>
+      <a href="#shots">界面速览</a>
+      <a href="#sync">多端协同</a>
+      <a href="#tech">技术架构</a>
+      <a href="#roadmap">路线图</a>
+      <a href="#download">下载</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="#download">立即下载 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg></a>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============ Hero ============ -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span> V1.3.0 · 本地优先 · 订单 / 审核 / 资金 / 扫码盘点</span>
+      <h1>把进货、卖货、存货<br>管成一本<span class="grad">明白账</span></h1>
+      <p class="hero-lead">打开经营总览，销售、采购、毛利、库存、应收应付一屏看完；开单自动记账扣库存，订单先占库存、采购在途自动扣减。<br>数据落在自己的电脑里，局域网同库协作，不搭云服务器。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#download">立即下载 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="#features">了解功能 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></svg></a>
+      </div>
+      <div class="hero-meta">
+        <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 数据本地存储</span>
+        <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg> 订单审核 · 库存预占</span>
+        <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg> Windows / macOS</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="window-frame">
+        <div class="window-bar"><span class="wb-dots"><i></i><i></i><i></i></span><span class="wb-title">进销存管理系统 · 主机模式</span></div>
+        <img src="assets/desktop-dashboard.webp" alt="WQJXC 桌面端经营总览" loading="eager">
+      </div>
+      <div class="float-card float-card-1">
+        <div class="fc-icon cyan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <div><strong>销售订单审核即预占</strong><span>预占 / 可用分开看，不超卖</span></div>
+      </div>
+      <div class="float-card float-card-2">
+        <div class="fc-icon amber"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
+        <div><strong>补货计划扣减在途</strong><span>已订未到的货不再重复买</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 痛点 ============ -->
+<section class="section pain">
+  <div class="container">
+    <div class="section-head center">
+      <span class="kicker">为什么需要 WQJXC</span>
+      <h2>买卖不大，账却越来越乱</h2>
+      <p>Excel 能记，但版本一多就对不上；货在仓库、单在微信、欠款在脑子里，月底总要折腾一遍。</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card"><div class="pain-emoji">📋</div><h3>月底对账头疼</h3><p>库存还剩多少、这月赚没赚、谁欠多少钱，翻几个表格还未必对得上。</p></div>
+      <div class="pain-card"><div class="pain-emoji">🔀</div><h3>库存抢不过订单</h3><p>客户先下单没占住货，转头卖给了别人，答应好的交期只能道歉。</p></div>
+      <div class="pain-card"><div class="pain-emoji">🛒</div><h3>在途重复采购</h3><p>采购订了货还没到，补货又提示缺货，不知不觉压了一堆重复库存。</p></div>
+      <div class="pain-card"><div class="pain-emoji">✏️</div><h3>开错单只能删</h3><p>过账之后发现数量不对，删了重开怕乱账，留着又对不上明细。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 核心功能 ============ -->
+<section class="section features" id="features">
+  <div class="container">
+    <div class="section-head center">
+      <span class="kicker">核心功能 · V1.3.0</span>
+      <h2>从开单记账到经营分析，一套小工具串起来</h2>
+      <p>单据、订单、库存、资金、往来和报表共用一份数据，改一处全跟着变。</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 4-6"/></svg></div>
+        <h3>经营总览与专题分析</h3>
+        <p>销售净额、采购净额、毛利、库存金额、应收应付一屏看完；采购、销售、客户、供应商、商品、毛利、退货、周转、补货各有专题页，点数字和图表能一路下钻到明细与原始单据。</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>采购 / 销售订单与库存预占</h3>
+        <p>订单走草稿 → 待审核 → 待执行 → 部分完成 / 已完成；销售订单审核后预占库存，采购订单未到货计入在途，补货计划自动扣减在途量，分批到货 / 发货自动生成入库 / 出库单。</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div>
+        <h3>单据全流程：草稿 / 审核 / 红冲</h3>
+        <p>采购入库、销售出库、销退、采退、期初五类单据统一流水；支持草稿、单据审核模式、审核通过 / 驳回、反审核、红冲生成反向退货单、作废留痕，业务附件（合同、送货单）直接挂在单据和订单上。</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></div>
+        <h3>资金管理与经营利润表</h3>
+        <p>现金、银行卡、微信、支付宝分开记，日常收支、账户转账、资金流水一应俱全；收付款和现结单据自动联动账户。利润表按毛利 − 费用 + 其他收入算出经营净收益，成本按标准成本估算。</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
+        <h3>往来对账、账龄与期初建账</h3>
+        <p>客户 / 供应商对账单带期初、本期增减和逐笔余额，可打印、导出；账龄按 30 / 60 / 90 天分档；期初建账录入期初往来、期初资金余额与库存，完成后锁定，老账迁移不用推倒重来。</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>条码多单位 · 角色权限 · 扫码盘点</h3>
+        <p>商品条码检索、主辅单位换算（1 箱 = 24 瓶按瓶按箱都能录）、历史成交价带出、往来单位批量导入；自定义角色按岗位勾权限，打印模板选 A4 / A5 / 80mm 小票，手机 H5 摄像头扫码盘点。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 界面速览 ============ -->
+<section class="section shots" id="shots">
+  <div class="container">
+    <div class="section-head center">
+      <span class="kicker">界面速览</span>
+      <h2>深色看板，业务和分析在一套界面里</h2>
+      <p>以下均为软件真实运行截图（演示数据）。</p>
+    </div>
+    <div class="gallery-grid">
+      <figure class="gallery-item"><img src="assets/orders.webp" alt="订单管理 · 采购订单列表" loading="lazy"><figcaption class="gallery-cap">订单管理 · 采购订单（草稿 / 待执行）</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/order-receive.webp" alt="采购订单到货入库弹窗" loading="lazy"><figcaption class="gallery-cap">订单执行 · 分批到货入库</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/stock-ledger.webp" alt="库存台账 · 订单预占与可用库存" loading="lazy"><figcaption class="gallery-cap">库存台账 · 订单预占 / 可用库存</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/replenish.webp" alt="补货计划 · 采购在途" loading="lazy"><figcaption class="gallery-cap">补货计划 · 自动扣减采购在途</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/documents.webp" alt="业务单据 · 已红冲" loading="lazy"><figcaption class="gallery-cap">业务单据 · 已红冲标记与红冲 / 反审核</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/attachments.webp" alt="单据详情 · 业务附件" loading="lazy"><figcaption class="gallery-cap">单据与订单可挂合同、送货单等附件</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/funds.webp" alt="资金管理 · 资金账户" loading="lazy"><figcaption class="gallery-cap">资金管理 · 账户余额与收支流水</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/statement.webp" alt="客户对账单" loading="lazy"><figcaption class="gallery-cap">往来对账单 · 可打印 / 导出</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/profit.webp" alt="经营利润表" loading="lazy"><figcaption class="gallery-cap">经营利润表 · 毛利 − 费用 + 其他收入</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/opening.webp" alt="期初建账" loading="lazy"><figcaption class="gallery-cap">期初建账 · 期初往来与期初资金余额</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/master.webp" alt="基础资料 · 条码与多单位" loading="lazy"><figcaption class="gallery-cap">基础资料 · 商品条码 / 辅助单位 / 换算比例</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/print-template.webp" alt="系统设置 · 打印模板" loading="lazy"><figcaption class="gallery-cap">系统设置 · 打印模板与审核模式</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 多端协同 ============ -->
+<section class="section sync" id="sync">
+  <div class="container">
+    <div class="section-head center">
+      <span class="kicker">多端协同 · 同一份数据</span>
+      <h2>电脑管账，手机扫码盘点</h2>
+      <p>桌面端、浏览器、手机，读写的是同一份数据库——不是各导一份 Excel 再对账。</p>
+    </div>
+
+    <div class="sync-showcase">
+      <figure class="shot shot-desktop">
+        <div class="shot-label"><span class="lab-dot"></span> 桌面端 · 实时库存台账</div>
+        <div class="shot-frame"><img src="assets/stock-ledger.webp" alt="桌面端库存台账" loading="lazy"></div>
+      </figure>
+      <div class="sync-center">
+        <div class="sync-orbit">
+          <div class="orbit-ring ring-1"></div>
+          <div class="orbit-ring ring-2"></div>
+          <div class="orbit-core"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></div>
+        </div>
+        <div class="sync-badge">局域网 8787</div>
+        <p>一键启动服务<br>三端实时同库</p>
+      </div>
+      <figure class="shot shot-mobile">
+        <div class="shot-label"><span class="lab-dot amber"></span> 手机 H5 · 扫码盘点</div>
+        <div class="phone-frame"><img src="assets/h5-stocktake.webp" alt="手机 H5 扫码盘点界面" loading="lazy"></div>
+      </figure>
+    </div>
+
+    <div class="sync-steps">
+      <div class="sync-step"><span class="step-num">01</span><div><h4>设置里点一下启动</h4><p>默认端口 8787，给出访问地址、二维码与口令；可开「H5 只读」、可选 HTTPS（摄像头扫码需要）。</p></div></div>
+      <div class="sync-step"><span class="step-num">02</span><div><h4>手机扫码连上 H5</h4><p>同网段手机打开 H5，用管理员分配的账号登录；采购、销售、财务、仓管可以各建角色、只开对应权限。</p></div></div>
+      <div class="sync-step"><span class="step-num">03</span><div><h4>现场扫条码，当场落库</h4><p>手机摄像头扫码或输条码，实盘数自动加一，账外商品可直接补录盘盈；保存即生成盘点单，台账同步更新。</p></div></div>
+    </div>
+
+    <figure class="wide-shot">
+      <div class="shot-label"><span class="lab-dot"></span> 自定义角色与权限 · 按岗位勾选</div>
+      <div class="shot-frame"><img src="assets/roles.webp" alt="系统设置角色与权限" loading="lazy"></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 技术架构 ============ -->
+<section class="section tech" id="tech">
+  <div class="container">
+    <div class="section-head center">
+      <span class="kicker">技术架构</span>
+      <h2>唯一写库点在主机，API 只有一套</h2>
+      <p>Electron 桌面端同时充当数据主机；需要协作时，主进程里一键拉起局域网服务。业务内核与传输分离，端有多份，数据只有一份。</p>
+    </div>
+    <div class="tech-wrap">
+      <div class="arch-diagram">
+        <div class="arch-block arch-host">
+          <div class="arch-block-title"><span class="ab-ico">🖥</span> Electron Main <span class="ab-tag">数据主机</span></div>
+          <div class="arch-items">
+            <div class="arch-item"><span>IPC</span> → core.dispatch</div>
+            <div class="arch-item"><span>sql.js</span> → wqjxc.sqlite</div>
+            <div class="arch-item"><span>LanServer</span> → 0.0.0.0:8787</div>
+          </div>
+        </div>
+        <div class="arch-lines">
+          <div class="arch-line"><span>IPC · 本机窗口</span></div>
+          <div class="arch-line"><span>HTTP / HTTPS · 局域网</span></div>
+        </div>
+        <div class="arch-clients">
+          <div class="arch-client"><div class="ac-ico">💻</div><strong>Vue3 渲染进程</strong><span>单据 · 订单 · 资金 · 报表</span></div>
+          <div class="arch-client"><div class="ac-ico">📱</div><strong>手机 H5 / Web</strong><span>同网段 · 开单查询 · 扫码盘点</span></div>
+        </div>
+      </div>
+      <div class="tech-tags">
+        <span class="tech-tag">Electron 33</span>
+        <span class="tech-tag">Vue 3</span>
+        <span class="tech-tag">Vite 6</span>
+        <span class="tech-tag">ECharts 5</span>
+        <span class="tech-tag">sql.js (SQLite WASM)</span>
+        <span class="tech-tag">SheetJS</span>
+        <span class="tech-tag">jsQR</span>
+      </div>
+      <p class="tech-note">选 sql.js 而不是原生 SQLite：安装包解压即跑，免去 Electron ABI 坑。数据目录包含 SQLite 主库、媒体与附件，支持手动 ZIP 整包备份还原与每日自动备份（默认保留 14 份）；授权文件独立存放在用户目录，重装不丢。摄像头扫码需安全上下文，内嵌服务支持可选 HTTPS 自签证书。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 路线图 ============ -->
+<section class="section roadmap" id="roadmap">
+  <div class="container">
+    <div class="section-head center">
+      <span class="kicker">版本与路线图</span>
+      <h2>先把日常经营管明白，再往协同和专业走</h2>
+    </div>
+    <div class="roadmap-grid roadmap-grid-3">
+      <div class="road-card done">
+        <div class="road-top"><span class="road-ver">V1.0 – V1.1</span><span class="road-status">已发布</span></div>
+        <h3>基础进销存与经营分析</h3>
+        <ul>
+          <li>五类单据、统一收发流水与实时结存</li>
+          <li>调拨盘点、应收应付、收发存核对</li>
+          <li>经营总览 + 采购/销售/客户/商品/毛利专题</li>
+          <li>局域网 H5、账号权限、备份还原、自动备份</li>
+        </ul>
+      </div>
+      <div class="road-card done">
+        <div class="road-top"><span class="road-ver">V1.2</span><span class="road-status">已发布</span></div>
+        <h3>实用经营版</h3>
+        <ul>
+          <li>资金账户、日常收支、账户转账与资金流水</li>
+          <li>期初建账、客户 / 供应商对账单、账龄分析</li>
+          <li>经营利润表：毛利 − 费用 + 其他收入</li>
+          <li>商品条码、多单位换算、历史成交价、草稿复制</li>
+        </ul>
+      </div>
+      <div class="road-card current">
+        <div class="road-top"><span class="road-ver">V1.3</span><span class="road-status">最新版本</span></div>
+        <h3>多人协作版</h3>
+        <ul>
+          <li>采购 / 销售订单：分批执行、库存预占与采购在途</li>
+          <li>单据草稿、审核模式、反审核、红冲与作废</li>
+          <li>自定义角色权限、业务附件、自定义打印模板</li>
+          <li>手机 H5 扫码盘点（摄像头 / 扫码枪 / 手输条码）</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tech-note" style="text-align:center">规划中（V2.0）：移动加权平均成本、批次与保质期、序列号、多账套多门店、云端同步——按实际客户需求逐步补。</p>
+  </div>
+</section>
+
+<!-- ============ 下载 ============ -->
+<section class="section download" id="download">
+  <div class="container">
+    <div class="section-head center">
+      <span class="kicker">开始使用</span>
+      <h2>选一个平台，把进销存家底理清</h2>
+      <p>数据写在本地数据目录，升级不易误删台账。</p>
+      <p class="license-callout" role="note"><strong>授权说明：</strong>首次启动可先开启 <strong>15 天体验版</strong>；正式激活码关注公众号「资源宝库Pro」、发送「<strong>进销存</strong>」获取。</p>
+      <p class="os-hint" id="os-hint" aria-live="polite"></p>
+    </div>
+    <div class="download-grid download-grid-2">
+      <div class="dl-card featured" data-platform="Windows">
+        <span class="dl-ribbon">V1.3.0</span>
+        <div class="dl-logo win"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M2 4.5l8.5-1.2v8.2H2V4.5zm0 9.4h8.5v8.2L2 20.9v-7zm9.7-9.3L22 2v9.5h-10.3V4.6zm0 10.5H22V22l-10.3-1.4v-6.8z"/></svg></div>
+        <h3>Windows · V1.3.0</h3>
+        <p class="dl-meta">Setup 安装包 / 绿色版 ZIP · 含 V1.2 资金与 V1.3 协作</p>
+        <p class="dl-note">点击前往网盘下载（提取码 ws9z），选择 Setup 安装包或绿色版 ZIP；首次启动进入激活页，可先开启 15 天体验版，正式激活码关注公众号「资源宝库Pro」发送「进销存」获取。</p>
+        <a class="btn btn-primary btn-block" href="https://pan.baidu.com/s/1e5Z8mkGFEiE33ravEh8sWA?pwd=ws9z" target="_blank" rel="noopener">前往网盘下载 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      </div>
+      <div class="dl-card" data-platform="macOS">
+        <span class="dl-ribbon">V1.3.0</span>
+        <div class="dl-logo mac"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.2 1.2-2.4 1.3-2.5-.1 0-2.5-1-2.5-3.5zM14.2 5.6c.6-.8 1-1.9.9-3-.9 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.9-1.3z"/></svg></div>
+        <h3>macOS · V1.3.0</h3>
+        <p class="dl-meta">Apple Silicon / Intel · DMG / ZIP</p>
+        <p class="dl-note">M 系列优先 DMG，Intel 用 ZIP；首次运行前可执行 mac-first-run.sh 解除隔离。首次启动在激活页输入激活码，或先开启 15 天体验版（关注公众号「资源宝库Pro」发送「进销存」获取正式激活码）。</p>
+        <a class="btn btn-outline btn-block" href="https://pan.baidu.com/s/1e5Z8mkGFEiE33ravEh8sWA?pwd=ws9z" target="_blank" rel="noopener">前往网盘下载 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      </div>
+    </div>
+    <p class="download-hint"><strong>WQJXC V1.3.0</strong> · 数据本地存储 · 局域网 H5 同库 · <a href="https://pan.baidu.com/s/1e5Z8mkGFEiE33ravEh8sWA?pwd=ws9z" target="_blank" rel="noopener">网盘下载（提取码 ws9z）</a></p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section faq" id="faq">
+  <div class="container narrow">
+    <div class="section-head center">
+      <span class="kicker">常见问题</span>
+      <h2>你可能想知道的</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>数据存在哪里？需要上云吗？<span class="faq-plus"></span></summary>
+        <p>不需要。数据存在本机 SQLite 单文件与媒体/附件目录（打包版位于数据目录），拷走数据目录即可备份；支持手动 ZIP 整包备份还原与每日自动备份。断网、内网隔离环境都能正常使用。</p>
+      </details>
+      <details class="faq-item">
+        <summary>订单的库存预占和采购在途是怎么算的？<span class="faq-plus"></span></summary>
+        <p>销售订单审核通过后，按未执行数量预占库存；库存台账里能看到「订单预占」和「可用库存」，普通销售出库不能占用被预占的部分，执行该订单发货时可以使用自己的预占。采购订单审核后未到货数量计入「采购在途」，补货计划按「目标库存 − 现有库存 − 采购在途」给建议量。</p>
+      </details>
+      <details class="faq-item">
+        <summary>手机能连局域网吗？摄像头扫码盘点怎么用？<span class="faq-plus"></span></summary>
+        <p>桌面端「系统设置 → 局域网服务」点启动（默认端口 8787），手机连同一 WiFi 扫二维码或输入地址 /h5/ 登录即可。H5 的「盘点」页选仓库拉账面清单，摄像头扫码或输入条码，实盘数自动加一，账外商品可补录。摄像头扫码需要 HTTPS（设置里可勾选），普通 http 下用输入框扫码 / 手输也照常能用。</p>
+      </details>
+      <details class="faq-item">
+        <summary>旧账怎么迁进来？开错单怎么办？<span class="faq-plus"></span></summary>
+        <p>老账用「数据管理 → 期初建账」录期初应收应付、预收预付和期初资金余额，期初库存用「业务单据 → 期初」或 Excel 导入，完成后锁定期初数据。开错的单据：草稿 / 待审核可作废；已过账可反审核退回草稿；采购入库、销售出库可一键红冲，自动生成反向退货单；已结账月份可在设置里锁账。</p>
+      </details>
+      <details class="faq-item">
+        <summary>适合什么规模？哪些功能没做？<span class="faq-plus"></span></summary>
+        <p>面向中小商贸、门店、批发经销和几十人以内的小团队，本地主机 + 局域网协作即可。暂未做移动加权平均成本、批次与保质期、序列号、多账套 / 多门店和云端同步（列入 V2.0 规划），目前成本按标准成本估算，定位是轻量本地进销存，不是完整 ERP。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 页脚 ============ -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/><path d="M3 9h18"/></svg></span>
+      <div><strong>WQJXC</strong><span>进货、卖货、存货，一本台账管到底。</span></div>
+    </div>
+    <nav class="footer-links">
+      <a href="#features">核心功能</a><a href="#shots">界面速览</a><a href="#sync">多端协同</a><a href="#tech">技术架构</a><a href="#roadmap">路线图</a><a href="#download">下载</a>
+    </nav>
+    <div class="footer-bottom"><span>© 2026 WQJXC · 进销存管理系统</span><span><a href="https://www.zybkpro.top" target="_blank">ZYBKPRO.TOP</a></span></div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
